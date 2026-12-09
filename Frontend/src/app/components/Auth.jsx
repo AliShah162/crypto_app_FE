@@ -266,7 +266,7 @@ export function WelcomeScreen({ go }) {
         }}
       >
         <div style={{ fontSize: 30, fontWeight: 900, color: T.text }}>
-          Coin<span style={{ color: T.acc }}>Base</span>
+          TickFolio
         </div>
         <div style={{ fontSize: 12, color: T.dim, marginBottom: 30 }}>
           Your trusted gateway to crypto

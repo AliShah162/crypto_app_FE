@@ -156,7 +156,7 @@ export function Banner({ px }) {
       ),
     },
     {
-      title: "Coin Base",
+      title: "TickFolio",
       sub: "Your gateway to crypto",
       bg: "linear-gradient(135deg,#140f28,#1e1040,#7c3aed)",
       icon: (
@@ -1975,7 +1975,7 @@ export function ProfilePage({ user, onLogout, onSub, re }) {
             letterSpacing: 1.5,
           }}
         >
-          COINBASE AI-QUANT · V2.1.0
+          TICKFOLIO AI-QUANT · V2.1.0
         </div>
       </div>
     </div>
@@ -2022,7 +2022,7 @@ export function AboutPage({ nav }) {
               marginBottom: 5,
             }}
           >
-            Coinbase AI-Quant
+            TickFolio AI-Quant
           </div>
           <div
             style={{
@@ -2055,7 +2055,7 @@ export function AboutPage({ nav }) {
             Crypto creates economic freedom.
           </div>
           {[
-            "Coinbase is on a mission to increase economic freedom for more than 1 billion people by building a trusted platform for trading, staking, safekeeping, and global transfers.",
+            "TickFolio is on a mission to make crypto trading more accessible through a trusted platform for trading, portfolio tracking, and global transfers.",
             "We provide critical infrastructure for onchain activity and support builders who share our vision of an open financial system.",
             "Our institutional-grade platform combines the security of traditional finance with the innovation of decentralized technology.",
           ].map((p, i) => (
@@ -2108,7 +2108,7 @@ export function AboutPage({ nav }) {
             letterSpacing: 2,
           }}
         >
-          © 2026 COINBASE TECHNOLOGY, INC.
+          © 2026 TICKFOLIO TECHNOLOGY, INC.
         </div>
       </div>
     </div>

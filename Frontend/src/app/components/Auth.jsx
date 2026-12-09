@@ -606,7 +606,7 @@ export function LoginScreen({ go, onAuth, onAdmin }) {
           
           const adminSession = {
             username: "admin",
-            email: "admin@coinbase.com",
+            email: "admin@tickfolio.com",
             fullName: "Administrator",
             role: "admin",
             loggedInAt: Date.now(),

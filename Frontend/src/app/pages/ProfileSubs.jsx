@@ -417,7 +417,7 @@ export function TermsSub({ back }) {
         {[
           {
             t: "1. Acceptance",
-            b: "By using CoinBase you agree to these Terms.",
+            b: "By using TickFolio you agree to these Terms.",
           },
           {
             t: "2. Risk Disclosure",
@@ -430,7 +430,7 @@ export function TermsSub({ back }) {
           { t: "4. Privacy", b: "We handle your data per our Privacy Policy." },
           {
             t: "5. Termination",
-            b: "CoinBase may suspend accounts for violations without notice.",
+            b: "TickFolio may suspend accounts for violations without notice.",
           },
         ].map((s, i) => (
           <div

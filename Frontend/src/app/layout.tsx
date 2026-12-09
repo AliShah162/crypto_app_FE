@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CoinBase - Crypto Trading Platform",
+  title: "TickFolio - Crypto Trading Platform",
   description: "Trade crypto assets with confidence. Real-time prices, binary options, portfolio tracking.",
 };
 

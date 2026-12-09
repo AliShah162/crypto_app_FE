@@ -807,7 +807,7 @@ return (
           WebkitTextFillColor: "transparent",
         }}
       >
-        CoinBase
+        TickFolio
       </div>
       <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
         {/* Balance display */}

@@ -694,7 +694,7 @@ const fetchNotificationsFromDB = useCallback(async () => {
         }}
       >
         <div style={{ fontSize: 28, fontWeight: 900, color: "#00e5b0" }}>
-          Coin<span style={{ color: "#3b82f6" }}>Base</span>
+          TickFolio
         </div>
       </div>
     );

@@ -880,6 +880,16 @@ return (
         {/* Profile icon with dropdown */}
         <div style={{ position: "relative" }}>
           <div
+            onClick={() => nav("profile")}
+            role="button"
+            tabIndex={0}
+            aria-label="Open profile"
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                nav("profile");
+              }
+            }}
             style={{
               width: 38,
               height: 38,

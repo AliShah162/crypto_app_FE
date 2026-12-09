@@ -370,36 +370,36 @@ export default function TradePage({ nav, px, onTrade, coin }) {
 
     const orderTime = formatLocalTime(new Date());
 
-    // ✅ SHOW CONFIRMATION IMMEDIATELY
-    setPlaced({ ...orderData, orderTime: orderTime });
-    setShow(true);
-    setAmount("");
-
-    // ✅ Reset submitting state IMMEDIATELY after showing confirmation
-    // This ensures the button is not stuck on "Processing..."
-    setIsSubmitting(false);
-
-    // ✅ Verify the real, fresh balance in the background. This guards
-    // against races (e.g. two trades placed back-to-back before the local
-    // `balance` state has updated) without slowing down the confirmation.
-    getUserBalance(sessionUser)
-      .then((freshBalance) => {
-        setBalance(freshBalance);
-        if (freshBalance < amt) {
-          console.error(
-            `⚠️ Trade ${orderNumber} placed with stale balance — actual balance (${freshBalance}) is less than order amount (${amt}). Flag for admin review.`
-          );
-        }
-      })
-      .catch(() => {});
-
-    // ✅ Run API calls in the background
-    const apiCalls = [
-      fetch(`${API_URL}/api/users/${sessionUser}/pending-trades`, {
+    // Persist the pending trade before confirming it to the user. The admin
+    // panel reads this record, so confirming first can create a visibility race.
+    let pendingResponse;
+    try {
+      pendingResponse = await fetch(`${API_URL}/api/users/${sessionUser}/pending-trades`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(orderData),
-      }),
+      });
+      const pendingResult = await pendingResponse.json().catch(() => ({}));
+      if (!pendingResponse.ok || !pendingResult.success) {
+        throw new Error(pendingResult.error || "Trade could not be saved. Please try again.");
+      }
+    } catch (error) {
+      console.error("Trade persistence error:", error);
+      setErr(error.message || "Trade could not be saved. Please try again.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    setPlaced({ ...orderData, orderTime: orderTime });
+    setShow(true);
+    setAmount("");
+    setIsSubmitting(false);
+
+    // Refresh the displayed balance after the server has accepted the trade.
+    getUserBalance(sessionUser).then(setBalance).catch(() => {});
+
+    // These secondary records do not control admin trade visibility.
+    const apiCalls = [
       fetch(`${API_URL}/api/users/${sessionUser}/transactions`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -428,7 +428,7 @@ export default function TradePage({ nav, px, onTrade, coin }) {
       }),
     ];
 
-    // ✅ Fire and forget - don't await
+    // Secondary records are best-effort and do not block the confirmed trade.
     Promise.allSettled(apiCalls).then(results => {
       const failed = results.filter(r => r.status === 'rejected');
       if (failed.length > 0) {

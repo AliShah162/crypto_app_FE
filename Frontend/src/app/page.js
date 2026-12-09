@@ -927,7 +927,12 @@ return (
         minHeight: "calc(100vh - 64px)",
       }}
     >
-      {renderContent()}
+      <div
+        key={`${page}-${sub || "root"}`}
+        className="page-transition"
+      >
+        {renderContent()}
+      </div>
     </div>
 
     {/* Responsive styles - remove padding on mobile */}
